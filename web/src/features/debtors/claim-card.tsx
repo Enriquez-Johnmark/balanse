@@ -27,7 +27,7 @@ export function ClaimCard({ claim, debtorName }: { claim: ClaimRow; debtorName: 
   const answer = useAnswerClaim(claim.id)
   const [isConfirming, setIsConfirming] = useState(false)
   return (
-    <Card>
+    <Card className="bg-apricot/15 ring-2 ring-apricot">
       <CardHeader>
         <CardTitle>{debtorName} says they've paid</CardTitle>
         <CardDescription>

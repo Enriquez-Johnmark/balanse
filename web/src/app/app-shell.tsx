@@ -38,9 +38,10 @@ export function AppShell() {
     return <Navigate to="/login" replace />
   return (
     <SidebarProvider>
-      <Sidebar>
+      {/* The aubergine rail wraps the page, which sits on it as one panel. */}
+      <Sidebar variant="inset">
         <SidebarHeader>
-          <Logo className="px-2 py-1.5" />
+          <Logo className="px-2 py-2 text-lg" />
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
@@ -58,11 +59,11 @@ export function AppShell() {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-12 items-center gap-2 border-b px-4 md:hidden">
-          <SidebarTrigger />
+        <header className="flex h-14 items-center gap-2 bg-sidebar px-3 text-sidebar-foreground md:hidden">
+          <SidebarTrigger className="size-10 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground" />
           <Logo />
         </header>
-        <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-8">
+        <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 md:px-10 md:py-10">
           <Outlet />
         </main>
       </SidebarInset>
@@ -76,7 +77,11 @@ function NavMenuItem({ item }: { item: NavItem }) {
   const Icon = item.icon
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton isActive={isActive} render={<NavLink to={item.to} />}>
+      <SidebarMenuButton
+        isActive={isActive}
+        render={<NavLink to={item.to} />}
+        className="h-10 px-3 text-[0.9375rem] data-active:[&_svg]:text-sidebar-primary"
+      >
         <Icon />
         <span>{item.label}</span>
       </SidebarMenuButton>
@@ -92,17 +97,23 @@ function BusinessMenu({ businessName, email }: { businessName?: string; email?: 
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <div className="flex flex-col gap-0.5 px-2 py-1.5 text-sm">
+        <div className="flex flex-col gap-0.5 border-t border-sidebar-border px-3 pt-3 pb-1.5 text-sm">
           {businessName ? (
-            <span className="truncate font-medium">{businessName}</span>
+            <span className="truncate font-semibold">{businessName}</span>
           ) : (
-            <Skeleton className="h-4 w-32" />
+            <Skeleton className="h-4 w-32 bg-sidebar-accent" />
           )}
-          {email ? <span className="truncate text-xs text-muted-foreground">{email}</span> : null}
+          {email ? (
+            <span className="truncate text-xs text-sidebar-foreground/75">{email}</span>
+          ) : null}
         </div>
       </SidebarMenuItem>
       <SidebarMenuItem>
-        <SidebarMenuButton onClick={() => logOut.mutate()} disabled={logOut.isPending}>
+        <SidebarMenuButton
+          onClick={() => logOut.mutate()}
+          disabled={logOut.isPending}
+          className="h-10 px-3"
+        >
           <LogOutIcon />
           <span>Log out</span>
         </SidebarMenuButton>

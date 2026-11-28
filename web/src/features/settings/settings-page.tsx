@@ -21,11 +21,13 @@ export function SettingsPage() {
   return (
     <>
       <PageHeader title="Settings" />
-      {settings.isPending ? <Skeleton className="h-64" /> : null}
-      {settings.isError ? <QueryError error={settings.error} /> : null}
-      {settings.data ? <InstructionsCard settings={settings.data} /> : null}
-      <DownloadDataCard />
-      {me.data ? <CloseAccountCard businessName={me.data.business_name} /> : null}
+      <div className="flex max-w-3xl flex-col gap-6">
+        {settings.isPending ? <Skeleton className="h-64" /> : null}
+        {settings.isError ? <QueryError error={settings.error} /> : null}
+        {settings.data ? <InstructionsCard settings={settings.data} /> : null}
+        <DownloadDataCard />
+        {me.data ? <CloseAccountCard businessName={me.data.business_name} /> : null}
+      </div>
     </>
   )
 }

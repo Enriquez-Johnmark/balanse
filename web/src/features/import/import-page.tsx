@@ -31,7 +31,7 @@ export function ImportPage() {
         title="Import a spreadsheet"
         description="Add your Debtors and their unpaid invoices from one CSV or Excel file."
       />
-      <Card>
+      <Card className="max-w-3xl">
         <CardHeader>
           <CardTitle>Your file</CardTitle>
           <CardDescription>
@@ -84,7 +84,7 @@ export function ImportPage() {
 
 function ImportSummary({ result }: { result: ImportResult }) {
   return (
-    <section aria-label="Import result" className="flex flex-col gap-4">
+    <section aria-label="Import result" className="flex max-w-3xl flex-col gap-4">
       <Alert variant={result.invalid.length === 0 ? "default" : "warning"}>
         <AlertTitle>
           Added {plural(result.added_debts, "invoice")} for{" "}

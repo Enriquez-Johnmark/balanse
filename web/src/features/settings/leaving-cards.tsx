@@ -52,7 +52,7 @@ export function CloseAccountCard({ businessName }: { businessName: string }) {
   const [typed, setTyped] = useState("")
   const close = useCloseAccount()
   return (
-    <Card>
+    <Card className="ring-destructive/25">
       <CardHeader>
         <CardTitle>Close your account</CardTitle>
         <CardDescription>

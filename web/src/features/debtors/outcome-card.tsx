@@ -28,12 +28,14 @@ import {
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
+import { ToneLadder } from "@/components/tone-ladder"
 import { useRecordOutcome } from "@/features/debtors/queries"
 import { formatDate } from "@/lib/dates"
 import { debtorStateLabel } from "@/lib/labels"
+import { toneLadder } from "@/lib/tone-ladder"
 
-/** F3: where reminders stand, and the Owner's decision about them. The API
- *  decides what each choice does. */
+/** F3: where reminders stand, drawn as the tone ladder, and the Owner's
+ *  decision about them. The API decides what each choice does. */
 export function OutcomeCard({ debtor }: { debtor: DebtorPage }) {
   const record = useRecordOutcome(debtor.id)
   const busy = record.isPending
@@ -54,8 +56,9 @@ export function OutcomeCard({ debtor }: { debtor: DebtorPage }) {
                 : "No reminders are drafted until you resume them."}
         </CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="flex flex-wrap gap-2">
+      <CardContent className="flex flex-col gap-5">
+        <ToneLadder ladder={toneLadder(debtor)} />
+        <div className="flex flex-wrap gap-2 border-t pt-4">
           {/* While a payment claim waits, its own "Confirm payment" is the one
               way to settle it (G2). */}
           {debtor.claim ? null : (

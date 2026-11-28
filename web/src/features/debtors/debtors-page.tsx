@@ -1,10 +1,10 @@
-import { FileUpIcon, UserPlusIcon } from "lucide-react"
+import { ArrowRightIcon, FileUpIcon, UserPlusIcon } from "lucide-react"
 import { Link } from "react-router"
 
 import type { DebtorRow } from "@/api/generated/DebtorRow"
+import { DebtorStateBadge } from "@/components/debtor-state-badge"
 import { PageHeader } from "@/components/page-header"
 import { QueryError } from "@/components/query-error"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import {
@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/table"
 import { useDebtors } from "@/features/debtors/queries"
 import { formatDate, formatDay } from "@/lib/dates"
-import { debtorStateLabel, messageStatusLabel, nextStep } from "@/lib/labels"
+import { messageStatusLabel, nextStep } from "@/lib/labels"
 
 export function DebtorsPage() {
   const debtors = useDebtors()
@@ -51,12 +51,16 @@ export function DebtorsPage() {
   )
 }
 
+/** States in which the Owner has nothing to do but wait; their next step
+ *  is shown quieter than one that asks for the Owner. */
+const waiting = new Set(["active", "promised"])
+
 /** What each Debtor owes is counted, never summed (H2); the order is the
  *  API's (H1): those needing action first. */
 function DebtorList({ debtors }: { debtors: DebtorRow[] }) {
   if (debtors.length === 0) {
     return (
-      <Empty className="border">
+      <Empty className="border bg-card">
         <EmptyHeader>
           <EmptyTitle>No Debtors yet</EmptyTitle>
           <EmptyDescription>
@@ -72,8 +76,8 @@ function DebtorList({ debtors }: { debtors: DebtorRow[] }) {
     )
   }
   return (
-    <Card>
-      <CardContent>
+    <Card className="py-0">
+      <CardContent className="px-0">
         <Table>
           <TableHeader>
             <TableRow>
@@ -89,15 +93,16 @@ function DebtorList({ debtors }: { debtors: DebtorRow[] }) {
             {debtors.map((debtor) => (
               <TableRow key={debtor.id}>
                 <TableCell className="whitespace-normal">
-                  <Link to={`/debtors/${debtor.id}`} className="font-medium hover:underline">
+                  <Link
+                    to={`/debtors/${debtor.id}`}
+                    className="text-[0.9375rem] font-semibold decoration-primary/40 hover:underline"
+                  >
                     {debtor.business_name}
                   </Link>
                   <div className="text-xs text-muted-foreground">{debtor.contact_name}</div>
                   {/* On a phone the reminders' state sits under the name. */}
-                  <div className="mt-1 sm:hidden">
-                    <Badge variant={debtor.state === "active" ? "secondary" : "outline"}>
-                      {debtorStateLabel(debtor.state)}
-                    </Badge>
+                  <div className="mt-1.5 sm:hidden">
+                    <DebtorStateBadge state={debtor.state} />
                   </div>
                 </TableCell>
                 <TableCell className="hidden sm:table-cell">{debtor.open_debts}</TableCell>
@@ -105,16 +110,14 @@ function DebtorList({ debtors }: { debtors: DebtorRow[] }) {
                   {debtor.oldest_due ? formatDate(debtor.oldest_due) : "—"}
                 </TableCell>
                 <TableCell className="hidden whitespace-normal sm:table-cell">
-                  <Badge variant={debtor.state === "active" ? "secondary" : "outline"}>
-                    {debtorStateLabel(debtor.state)}
-                  </Badge>
+                  <DebtorStateBadge state={debtor.state} />
                   {debtor.promised_until ? (
-                    <div className="text-xs text-muted-foreground">
+                    <div className="mt-1 text-xs text-muted-foreground">
                       until {formatDate(debtor.promised_until)}
                     </div>
                   ) : null}
                   {debtor.soft_bounce_at ? (
-                    <div className="text-xs text-warning">
+                    <div className="mt-1 text-xs text-warning">
                       Email bounced for now, {formatDay(debtor.soft_bounce_at)}
                     </div>
                   ) : null}
@@ -133,11 +136,17 @@ function DebtorList({ debtors }: { debtors: DebtorRow[] }) {
                 </TableCell>
                 <TableCell className="whitespace-normal">
                   {debtor.drafts_waiting > 0 ? (
-                    <Link to="/drafts" className="font-medium hover:underline">
+                    <Link
+                      to="/drafts"
+                      className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+                    >
                       {nextStep(debtor)}
+                      <ArrowRightIcon aria-hidden="true" className="size-3.5" />
                     </Link>
                   ) : (
-                    nextStep(debtor)
+                    <span className={waiting.has(debtor.state) ? "text-muted-foreground" : ""}>
+                      {nextStep(debtor)}
+                    </span>
                   )}
                 </TableCell>
               </TableRow>

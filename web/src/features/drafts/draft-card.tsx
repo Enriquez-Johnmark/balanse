@@ -1,6 +1,7 @@
 import { CheckIcon, PencilIcon, Trash2Icon } from "lucide-react"
 
 import type { DraftRow } from "@/api/generated/DraftRow"
+import { StepBadge } from "@/components/step-badge"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import {
   AlertDialog,
@@ -13,7 +14,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -24,7 +24,7 @@ import { EditDraftDialog } from "@/features/drafts/edit-draft-dialog"
 import { MessageText } from "@/features/drafts/message-text"
 import { useApprove, useDiscard } from "@/features/drafts/queries"
 import { formatDateTime } from "@/lib/dates"
-import { stepLabel } from "@/lib/labels"
+import { cn } from "@/lib/utils"
 
 /** Approved emails wait for sending hours (C5). */
 export const approvedToast = {
@@ -46,7 +46,7 @@ export function DraftCard({ draft, isSelected, onSelectedChange }: DraftCardProp
   const refusal = approve.data?.find((answer) => !answer.approved)?.reason
   const error = approve.error?.message ?? refusal ?? discard.error?.message
   return (
-    <Card>
+    <Card className={cn("transition-shadow duration-200", isSelected && "ring-2 ring-primary")}>
       <CardHeader className="flex flex-row flex-wrap items-start gap-3">
         <Checkbox
           checked={isSelected}
@@ -118,8 +118,8 @@ export function DraftHeading({ draft }: { draft: DraftRow }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-1">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-medium">{draft.debtor_name}</span>
-        <Badge variant="outline">{stepLabel(draft.step)}</Badge>
+        <span className="text-base font-semibold">{draft.debtor_name}</span>
+        <StepBadge step={draft.step} />
       </div>
       <p className="text-sm text-muted-foreground">
         To {draft.to_address}

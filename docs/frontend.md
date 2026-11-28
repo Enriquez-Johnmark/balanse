@@ -1,6 +1,6 @@
 # Frontend: the React app
 
-Status: owner-approved direction (showcase round, 2026-10-22, `docs/decisions.md`); the conventions below are binding for all code in `web/`. Why React and why it is served by the Rust binary: `docs/adr/0005-react-app-served-by-the-rust-binary.md`.
+Status: owner-approved direction (showcase round, 2026-10-22; Balanse's own look, 2026-11-28, `docs/decisions.md`); the conventions below are binding for all code in `web/`. Why React and why it is served by the Rust binary: `docs/adr/0005-react-app-served-by-the-rust-binary.md`.
 
 Before writing or reviewing React, read the skills in `.claude/skills/`:
 
@@ -48,6 +48,29 @@ Vendored files (`components/ui/`, `shadcn.css`) and `pnpm-lock.yaml` don't count
 - only the official shadcn registry; any other registry or web address needs the owner's yes;
 - never `--overwrite` or `init --force` without the owner's yes; preview with `--dry-run` and `--diff` first;
 - read every file it adds before committing it.
+
+## Visual design (2026-11-28)
+
+Each product has its own look, at the owner's request ("all of our projects and products are the same UI, make it different UI"). Balanse's was made by following the playbooks of Impeccable (github.com/pbakaus/impeccable, Apache-2.0, commit `2fc5e14`) by hand: these screens are an **Operate** surface, so the look lends only four things, type, palette, density and one signature move, while navigation and controls stay the standard shadcn ones.
+
+**The world:** the polite Filipino *paalala*: a gentle note before a firmer one, warmth before firmness.
+
+| Part | Choice |
+|---|---|
+| Type | **Bricolage Grotesque** (`@fontsource-variable/bricolage-grotesque`, OFL-1.1, its optical-size and weight axes), one family for everything; `font-optical-sizing: auto` makes headings friendly and text sizes calm. A fixed 1.2 scale in rem (`text-lg` 1.2, `text-xl` 1.44, `text-2xl` 1.728); tabular numerals in tables and `<time>`. Not Figtree (Care Reminders uses it) |
+| Palette | An **aubergine** shell (`--sidebar`, about `oklch(0.30 0.07 330)`), a clean **warm white** ground, aubergine primary buttons, **apricot** (`--apricot`, about `oklch(0.82 0.11 60)`) for promised and positive states and the text selection, ochre `--warning` for what needs the Owner, red `--destructive` for disputes and bounces. Body text and muted text meet 4.5:1 in both themes |
+| Shell | The aubergine rail wraps the page, which sits on it as one warm-white panel (shadcn's `inset` sidebar); on a phone, an aubergine bar. The login pages stand on the aubergine ground. The logo's mark is apricot |
+| Density | Medium: one Owner, a few dozen Debtors. Tables sit full width in their cards with a tinted header row |
+| States | Each Debtor state has one badge colour, always beside its words (`components/debtor-state-badge.tsx`). A selected Draft is ringed; a payment claim waits in an apricot card, delivery problems in a red-tinted one |
+| Signature move | **The tone ladder** (`components/tone-ladder.tsx`, read by `lib/tone-ladder.ts`): on a Debtor's page, its reminder steps as risers that grow taller and turn from apricot (friendly) through rose (polite) to aubergine (firm but polite), the current step ringed, ending in "Stops when they reply or pay", which lights up once reminders stop. It stands upright on a phone. Each step keeps its colour wherever it appears (`components/step-badge.tsx` on Drafts and reminders) |
+| Motion | 150–250 ms colour changes for state only; nothing moves under `prefers-reduced-motion` |
+| Dark | Follows the device (`prefers-color-scheme`); composed, not inverted: a deep aubergine ground, a lighter orchid primary |
+
+**Product rules the design keeps:** no total of amounts across Debtors and no aging breakdown anywhere (H2, R11); amounts exactly as typed; nothing titled invoice, receipt or statement of account. The ladder only reads what the API returns: which steps were drafted, sent, skipped or are waiting. It never works out a date, and the schedule's own words ("7 days after due") are text.
+
+**What the craft floor bans here:** labels above headings, gradient text, a coloured bar down one side of a rounded box, glass or blur as decoration, hard offset shadows, emoji or unicode as icons (lucide only), identical icon-heading-text card grids, a big-number dashboard.
+
+**The Debtor's page** (`static/balanse.css`, server-rendered) uses the same colours, light and dark, with the system's own sans: it loads no web fonts, so it opens at once on a phone.
 
 ## Principles
 
@@ -120,7 +143,8 @@ balanse/
 │       │   └── legal/          privacy notice, terms, data processing agreement (.md + pages)
 │       ├── components/
 │       │   ├── ui/             shadcn components
-│       │   └── …               shared app components (page-header, empty-state, status-badge)
+│       │   └── …               shared app components (page-header, debtor-state-badge,
+│       │                       step-badge, tone-ladder)
 │       ├── lib/                small helpers: utils.ts (cn), dates.ts (Manila formatting),
 │       │                       markdown.tsx (renders our own .md documents as React elements)
 │       └── styles/
@@ -190,7 +214,7 @@ Default exports only where a tool requires them (Vite config, lazy-loaded routes
 ### Styling
 
 - Semantic colour tokens only (`bg-primary`, `text-muted-foreground`, `border-destructive`): no raw colours such as `bg-blue-500`, no `dark:` overrides, no inline `style`, no CSS file per component.
-- The theme is CSS variables in `:root` and `.dark` inside `styles/globals.css`, registered with Tailwind's `@theme inline`. That is the only CSS file.
+- The theme is CSS variables in `:root` and a `prefers-color-scheme: dark` block inside `styles/globals.css`, registered with Tailwind's `@theme inline`; `dark:` follows the device. That is the only CSS file.
 - `className` on a shadcn component is for layout (margins, width, grid placement). To change how it looks, use its variants; add a new `cva` variant in the component if none fits.
 - Spacing with `gap-*`, not `space-*`; sizes with `size-*` when width equals height.
 - Combine classes with `cn()` from `lib/utils.ts`.

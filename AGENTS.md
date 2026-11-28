@@ -37,6 +37,7 @@ Record every approved decision, dated, in `docs/decisions.md`, and update the su
 - **Engine:** Nudgewright at a pinned release; an engine change is made, tested and released there, never patched here.
 - **Budget:** ₱0 until pilots. No customer data goes to free LLM tiers that train on inputs, and the app never runs on a Claude subscription (API key only).
 - **Signed commits (2026-10-24):** commits are signed with the owner's SSH key.
+- **Own look (2026-11-28):** Balanse has its own visual world (Bricolage Grotesque, aubergine and apricot, the tone ladder), made with Impeccable's playbooks; `docs/frontend.md`, "Visual design".
 - **Owner constraints:** no network, no interviews or sales calls, no paid ads. Written, asynchronous contact is fine.
 
 ## Evidence

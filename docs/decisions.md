@@ -4,6 +4,10 @@ Every owner-approved decision, newest first, with the date it was made. Decision
 
 Decisions made before this repository existed (the product family, the name, licences, the engine) are in [Kompleto's decision log](https://github.com/Enriquez-Johnmark/kompleto/blob/main/docs/decisions.md), 2026-10-23.
 
+## 2026-11-28
+
+- **Each product gets its own look, at the owner's request; method: Impeccable's playbooks.** The owner: "all of our projects and products are the same UI, make it different UI, also refine and enhance the UI/UX, not AI slop, use impeccable skills." Impeccable (github.com/pbakaus/impeccable, Apache-2.0, commit `2fc5e14`) was followed by hand. Balanse's world is the polite *paalala*: Bricolage Grotesque, an aubergine shell on a warm white ground, apricot for promised and positive states, and one signature move, the tone ladder of a Debtor's reminder steps from friendly to firm, ending where reminders stop when the Debtor replies or pays. Every page, route, piece of copy, behaviour and test stays; dark mode now follows the device. Details: `docs/frontend.md`, "Visual design". This replaces the shadcn-default look of 2026-10-24 and the polish-only rule of 2026-11-10 for this redesign.
+
 ## 2026-11-10
 
 - **UI polish with `ui-taste`:** Uizze's `ui-taste` skill (v0.3.0, Apache-2.0) is added, pinned and recorded, without the paid Uizze MCP. Every product gets an audit (look only, with real desktop and phone screenshots), then a polish pass that keeps its current look, one product at a time: Lab Report Assistant, Kompleto, Balanse, Review Triage Agent, Help Assistant, then the portfolio; each product's screenshots, video and portfolio page are remade before the next starts. Every rule that protects an acceptance criterion stays in code, and every test must still pass (owner: "yes to all").

@@ -1,47 +1,76 @@
-/* The Debtor's page: phone first, no web fonts, Balanse's blue.
-   Colours match web/src/styles/globals.css. */
+/* The Debtor's page: phone first, no web fonts (the system's own sans
+   loads at once), Balanse's colours. They match web/src/styles/globals.css:
+   an aubergine action, a warm white ground, apricot for what went well. */
 :root {
-  --bg: #f5f6f7;
-  --card: #fff;
-  --text: #1c1f23;
-  --muted: #6b7280;
-  --border: #e4e6ea;
-  --primary: #1d4ed8;
-  --primary-text: #fff;
-  --done: #15803d;
-  --done-bg: #ecfdf3;
-  --todo: #92400e;
-  --todo-bg: #fff7e6;
-  --error: #b42318;
-  --error-bg: #fef3f2;
+  color-scheme: light;
+  --bg: oklch(0.975 0.008 60);
+  --card: oklch(1 0 0);
+  --text: oklch(0.24 0.035 330);
+  --muted: oklch(0.5 0.035 330);
+  --border: oklch(0.915 0.012 330);
+  --input: oklch(0.88 0.015 330);
+  --primary: oklch(0.4 0.1 330);
+  --primary-text: oklch(0.99 0 0);
+  --ring: oklch(0.55 0.13 330);
+  --done: oklch(0.33 0.08 45);
+  --done-bg: oklch(0.82 0.11 60);
+  --todo: oklch(0.4 0.09 85);
+  --todo-bg: oklch(0.95 0.05 90);
+  --error: oklch(0.5 0.19 25);
+  --error-bg: oklch(0.96 0.025 25);
+  --select: oklch(0.82 0.11 60);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: oklch(0.17 0.02 330);
+    --card: oklch(0.21 0.025 330);
+    --text: oklch(0.95 0.01 330);
+    --muted: oklch(0.74 0.03 330);
+    --border: oklch(0.3 0.03 330);
+    --input: oklch(0.36 0.03 330);
+    --primary: oklch(0.8 0.09 330);
+    --primary-text: oklch(0.2 0.05 330);
+    --ring: oklch(0.72 0.1 330);
+    --done: oklch(0.25 0.06 45);
+    --done-bg: oklch(0.8 0.11 60);
+    --todo: oklch(0.85 0.1 85);
+    --todo-bg: oklch(0.28 0.04 85);
+    --error: oklch(0.8 0.12 25);
+    --error-bg: oklch(0.27 0.05 25);
+  }
 }
 * { box-sizing: border-box; }
+::selection { background: var(--select); color: oklch(0.33 0.08 45); }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  accent-color: var(--primary);
+  -webkit-font-smoothing: antialiased;
 }
 main {
   max-width: 34rem;
   margin: 0 auto;
-  padding: 1.25rem 1rem 3rem;
+  padding: 1.75rem 1rem 3rem;
 }
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 1.25rem;
   margin-top: 1rem;
 }
-h1 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 .5rem; }
-p { margin: .5rem 0; }
+h1 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 .5rem; text-wrap: balance; }
+p { margin: .5rem 0; text-wrap: pretty; }
 .muted { color: var(--muted); font-size: .9rem; }
 ul.debts { list-style: none; padding: 0; margin: .75rem 0 0; }
 ul.debts li {
   display: flex; justify-content: space-between; gap: .75rem; align-items: center;
-  padding: .7rem 0; border-top: 1px solid var(--border);
+  padding: .75rem 0; border-top: 1px solid var(--border);
 }
+ul.debts strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .chip { flex-shrink: 0; font-size: .8rem; font-weight: 600; border-radius: 999px; padding: .15rem .6rem; }
 .done { color: var(--done); background: var(--done-bg); }
 .todo { color: var(--todo); background: var(--todo-bg); }
@@ -49,20 +78,35 @@ ul.debts li {
 label { display: block; margin: 1rem 0 .35rem; font-weight: 600; font-size: .95rem; }
 select, input[type=text], input[type=file] {
   font: inherit; width: 100%; padding: .6rem .7rem;
-  border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text);
+  border: 1px solid var(--input); border-radius: 12px; background: var(--card); color: var(--text);
+  caret-color: var(--primary);
 }
 input[type=file] { padding: .5rem; }
-select:focus, input:focus, button:focus-visible { outline: 3px solid #bfdbfe; outline-offset: 1px; }
+input[type=file]::file-selector-button {
+  font: inherit; font-weight: 600; margin-right: .75rem; padding: .35rem .75rem;
+  border: 1px solid var(--input); border-radius: 8px; background: var(--bg); color: var(--text); cursor: pointer;
+}
+select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--ring); outline-offset: 2px;
+}
 button {
   font: inherit; font-weight: 600; width: 100%; min-height: 48px; margin-top: 1.25rem;
-  border: 0; border-radius: 10px; background: var(--primary); color: var(--primary-text); cursor: pointer;
+  border: 0; border-radius: 12px; background: var(--primary); color: var(--primary-text); cursor: pointer;
+  transition: filter .15s ease-out;
 }
-button:disabled { opacity: .6; }
-.error, .sent { font-weight: 600; border-radius: 10px; padding: .6rem .8rem; }
+button:hover { filter: brightness(1.12); }
+button:disabled { opacity: .6; cursor: default; }
+.error, .sent { font-weight: 600; border-radius: 12px; padding: .65rem .85rem; }
 .error { color: var(--error); background: var(--error-bg); }
 .sent { color: var(--done); background: var(--done-bg); }
-.footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 1.5rem; }
-.footer a { color: inherit; }
+.footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 1.75rem; }
+.footer a { color: inherit; text-underline-offset: .2em; }
 h2 { font-size: 1.05rem; margin: 0 0 .25rem; }
 .instructions { white-space: pre-wrap; }
-.actions form + form button { margin-top: .75rem; background: #fff; color: var(--text); border: 1px solid var(--border); }
+.actions form + form button {
+  margin-top: .75rem; background: var(--card); color: var(--text); border: 1px solid var(--input);
+}
+.actions form + form button:hover { filter: none; background: var(--bg); }
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}

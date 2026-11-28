@@ -1,77 +1,110 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./shadcn.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Dark follows the device's setting; there is no switch to store. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
-/* Balanse's theme: shadcn's neutral palette with a calm blue primary, for
-   money matters handled politely. Change colours here, never in components. */
+/* Balanse's theme: the polite "paalala". An aubergine shell, a clean warm
+   white ground, apricot for promised and positive states, and a tone ramp
+   from apricot (friendly) to aubergine (firm) for the reminder steps.
+   Change colours here, never in components. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  color-scheme: light;
+  --background: oklch(0.992 0.004 60);
+  --foreground: oklch(0.24 0.035 330);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.24 0.035 330);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.488 0.217 264.376);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --success: oklch(0.527 0.137 150.069);
-  --warning: oklch(0.666 0.179 58.318);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.623 0.214 259.815);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.488 0.217 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+  --popover-foreground: oklch(0.24 0.035 330);
+  --primary: oklch(0.4 0.1 330);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.016 330);
+  --secondary-foreground: oklch(0.3 0.07 330);
+  --muted: oklch(0.962 0.012 330);
+  --muted-foreground: oklch(0.5 0.035 330);
+  --accent: oklch(0.955 0.016 330);
+  --accent-foreground: oklch(0.3 0.07 330);
+  --destructive: oklch(0.53 0.2 25);
+  /* Positive text and icons: apricot's ink. */
+  --success: oklch(0.42 0.1 50);
+  /* Needs attention, nothing failed: ochre, kept apart from apricot. */
+  --warning: oklch(0.5 0.11 85);
+  --apricot: oklch(0.82 0.11 60);
+  --apricot-foreground: oklch(0.33 0.08 45);
+  --border: oklch(0.915 0.012 330);
+  --input: oklch(0.88 0.015 330);
+  --ring: oklch(0.55 0.13 330);
+  --radius: 0.75rem;
+  /* The reminder steps, friendly to firm. */
+  --tone-courtesy: oklch(0.89 0.06 70);
+  --tone-friendly: oklch(0.82 0.11 60);
+  --tone-polite: oklch(0.6 0.12 15);
+  --tone-firm: oklch(0.4 0.1 330);
+  /* The shell: a deep aubergine rail. */
+  --sidebar: oklch(0.3 0.07 330);
+  --sidebar-foreground: oklch(0.94 0.02 330);
+  --sidebar-primary: oklch(0.82 0.11 60);
+  --sidebar-primary-foreground: oklch(0.33 0.08 45);
+  --sidebar-accent: oklch(0.39 0.085 330);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(0.37 0.07 330);
+  --sidebar-ring: oklch(0.82 0.11 60);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.707 0.165 254.624);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --success: oklch(0.792 0.209 151.711);
-  --warning: oklch(0.828 0.189 84.429);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.546 0.245 262.881);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.707 0.165 254.624);
-  --sidebar-primary-foreground: oklch(0.205 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.546 0.245 262.881);
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: oklch(0.17 0.02 330);
+    --foreground: oklch(0.95 0.01 330);
+    --card: oklch(0.21 0.025 330);
+    --card-foreground: oklch(0.95 0.01 330);
+    --popover: oklch(0.23 0.028 330);
+    --popover-foreground: oklch(0.95 0.01 330);
+    --primary: oklch(0.8 0.09 330);
+    --primary-foreground: oklch(0.2 0.05 330);
+    --secondary: oklch(0.27 0.03 330);
+    --secondary-foreground: oklch(0.95 0.01 330);
+    --muted: oklch(0.25 0.025 330);
+    --muted-foreground: oklch(0.74 0.03 330);
+    --accent: oklch(0.27 0.03 330);
+    --accent-foreground: oklch(0.95 0.01 330);
+    --destructive: oklch(0.7 0.17 25);
+    --success: oklch(0.86 0.09 60);
+    --warning: oklch(0.8 0.12 85);
+    --apricot: oklch(0.8 0.11 60);
+    --apricot-foreground: oklch(0.25 0.06 45);
+    --border: oklch(0.3 0.03 330);
+    --input: oklch(0.36 0.03 330);
+    --ring: oklch(0.72 0.1 330);
+    --tone-courtesy: oklch(0.86 0.06 70);
+    --tone-friendly: oklch(0.8 0.11 60);
+    --tone-polite: oklch(0.68 0.12 15);
+    --tone-firm: oklch(0.74 0.1 330);
+    --sidebar: oklch(0.22 0.05 330);
+    --sidebar-foreground: oklch(0.94 0.02 330);
+    --sidebar-primary: oklch(0.8 0.11 60);
+    --sidebar-primary-foreground: oklch(0.25 0.06 45);
+    --sidebar-accent: oklch(0.31 0.07 330);
+    --sidebar-accent-foreground: oklch(0.99 0 0);
+    --sidebar-border: oklch(0.28 0.05 330);
+    --sidebar-ring: oklch(0.8 0.11 60);
+  }
+}
+
+/* A 1.2 type scale in fixed rems: product screens, not posters. */
+@theme {
+  --text-lg: 1.2rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.44rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.728rem;
+  --text-2xl--line-height: 1.2;
 }
 
 @theme inline {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -90,6 +123,12 @@
   --color-destructive: var(--destructive);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-apricot: var(--apricot);
+  --color-apricot-foreground: var(--apricot-foreground);
+  --color-tone-courtesy: var(--tone-courtesy);
+  --color-tone-friendly: var(--tone-friendly);
+  --color-tone-polite: var(--tone-polite);
+  --color-tone-firm: var(--tone-firm);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -112,7 +151,46 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    font-optical-sizing: auto;
+    scrollbar-color: var(--input) transparent;
+  }
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    accent-color: var(--primary);
+  }
+  ::selection {
+    background-color: var(--apricot);
+    color: var(--apricot-foreground);
+  }
+  input,
+  textarea {
+    caret-color: var(--primary);
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Counts, dates and amounts line up in columns. */
+  table,
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

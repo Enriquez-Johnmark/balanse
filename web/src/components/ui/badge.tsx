@@ -13,8 +13,9 @@ const badgeVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20",
         outline: "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
-        // Balanse: statuses such as "Paid" and "Replied".
-        success: "bg-success/10 text-success dark:bg-success/20",
+        // Balanse: promised and positive statuses, in apricot.
+        success: "bg-apricot text-apricot-foreground",
+        // Balanse: needs the Owner's attention, nothing failed.
         warning: "bg-warning/15 text-foreground dark:bg-warning/20",
         ghost: "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",
